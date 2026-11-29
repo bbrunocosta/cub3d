@@ -26,7 +26,13 @@ all: $(NAME)
 $(NAME): $(OBJS) $(MLX_LIB)
 	$(CC) $(CFLAGS) $(OBJS) $(MLX_LIB) $(LDLIBS) -o $@
 
-$(MLX_LIB):
+$(MLX_DIR)/mlx.h:
+	@if [ ! -f "$@" ]; then \
+		printf "MiniLibX for Linux not found. Install it in the project root: https://github.com/42Paris/minilibx-linux\n" >&2; \
+		exit 1; \
+	fi
+
+$(MLX_LIB): $(MLX_DIR)/mlx.h
 	$(MAKE) -C $(MLX_DIR)
 
 %.o: %.c includes/cub3d.h $(MLX_DIR)/mlx.h
