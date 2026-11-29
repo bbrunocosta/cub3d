@@ -6,14 +6,70 @@ O cub3D é um visualizador de labirintos em primeira pessoa, escrito em C com a 
 
 ## Instruções
 
-No Linux, a compilação requer `cc`, `make`, os headers de X11 e Xext e a zlib. No Debian e Ubuntu, os pacotes de desenvolvimento são `build-essential`, `libx11-dev`, `libxext-dev`, `zlib1g-dev` e `libbsd-dev`. A MiniLibX usa a libbsd na linkedição do seu executável de exemplo. A execução requer uma sessão gráfica X11. No macOS, use as ferramentas de linha de comando do Xcode em uma sessão gráfica com suporte a Metal.
+### Preparação no Linux (Debian/Ubuntu)
 
-Na raiz do projeto, execute:
+Abra o terminal e entre na raiz do projeto:
+
+```sh
+cd /caminho/para/cub3d
+```
+
+Antes de compilar, instale as ferramentas e as bibliotecas usadas pelo projeto:
+
+```sh
+sudo apt update
+sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev libbsd-dev git
+```
+
+Os pacotes `build-essential`, `libx11-dev`, `libxext-dev`, `zlib1g-dev` e `libbsd-dev` que foram informados no subject do projeto,
+fornecem o compilador, o `make`, os headers do X11/Xext e a zlib necessários para
+compilar o cub3D e a MiniLibX.
+
+Confirme que os programas principais estão disponíveis:
+
+```sh
+cc --version
+make --version
+git --version
+```
+
+Depois, clone a MiniLibX Linux dentro da raiz do projeto:
+
+```sh
+git clone --depth 1 https://github.com/42Paris/minilibx-linux.git mlx_linux
+```
+(a biblioteca que a propria 42 fornece para desenvolvermos o projeto)
+
+O diretório `mlx_linux/` precisa ficar na raiz do projeto e conter o arquivo
+`mlx_linux/mlx.h`.
+
+Confira a instalação da MiniLibX:
+
+```sh
+test -f mlx_linux/mlx.h && echo "MiniLibX pronta"
+```
+
+Se uma pasta incompleta chamada `mlx_linux` já existir, remova-a antes de repetir o clone:
+
+```sh
+rm -rf ./mlx_linux
+git clone --depth 1 https://github.com/42Paris/minilibx-linux.git mlx_linux
+```
+
+Não execute `make` antes de confirmar que `mlx_linux/mlx.h` existe.
+
+### Compilação e execução no Linux
+
+Após instalar as dependências e confirmar o arquivo `mlx_linux/mlx.h`, execute na raiz do projeto:
 
 ```sh
 make
 ./cub3D maps/test.cub
 ```
+
+Se `make` informar que `mlx_linux/mlx.h` não existe, a MiniLibX não foi instalada corretamente ou o comando está sendo executado fora da raiz do projeto.
+
+A execução requer uma sessão gráfica X11.
 
 Use W e S para avançar e recuar, A e D para se deslocar lateralmente e as setas esquerda e direita para girar. Esc ou o botão de fechar encerra o programa.
 
