@@ -1,4 +1,4 @@
-_*This project was created as part of the 42 curriculum by bcosta-b and osousa-d.*_
+*This project was created as part of the 42 curriculum by bcosta-b and osousa-d.*
 
 # cub3D
 
