@@ -1,92 +1,135 @@
-_Este projeto foi criado como parte do currículo da 42 por bcosta-b, osousa-d._
+_*Este projeto foi criado como parte do currículo da 42 por bcosta-b, osousa-d.*_
 
-## Descrição
+# cub3D
 
-O cub3D é um visualizador de labirintos em primeira pessoa, escrito em C com a MiniLibX. Cada coluna da janela corresponde a um raio que percorre a grade com DDA até atingir uma parede. A distância determina a altura da parede na tela, e a face atingida determina a textura.
+## Description
 
-## Instruções
+cub3D is a first-person 3D maze renderer written in C using MiniLibX. Inspired by Wolfenstein 3D, the project explores raycasting, computer graphics, mathematical algorithms, texture mapping, and keyboard event handling.
 
-### Preparação no Linux (Debian/Ubuntu)
+The engine generates a first-person perspective from a two-dimensional map using the Digital Differential Analyzer (DDA) algorithm to locate wall intersections. Wall textures are selected according to the orientation of the surface hit by each ray.
 
-Abra o terminal e entre na raiz do projeto:
+### Architecture
 
-```sh
-cd /caminho/para/cub3d
-```
+| Component | Responsibility |
+| --- | --- |
+| `src/scene/` | Scene parsing, map validation and resource cleanup |
+| `src/engine/controls/` | Keyboard events and player movement |
+| `src/engine/render/` | Raycasting, wall projection and texture mapping |
+| `src/engine/platform/` | MiniLibX integration and graphics resource management |
+| `includes/` | Project headers |
+| `textures/` | Wall textures in XPM format |
+| `minilibx-linux/` | Linux graphics library |
 
-Antes de compilar, instale as ferramentas e as bibliotecas usadas pelo projeto:
+## Instructions
 
-```sh
-sudo apt update
-sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev libbsd-dev git
-```
+### Requirements
 
-Os pacotes `build-essential`, `libx11-dev`, `libxext-dev`, `zlib1g-dev` e `libbsd-dev` que foram informados no subject do projeto,
-fornecem o compilador, o `make`, os headers do X11/Xext e a zlib necessários para
-compilar o cub3D e a MiniLibX.
+- Linux with an X11 graphical environment
+- C compiler and GNU Make
+- MiniLibX for Linux
+- X11, Xext and zlib development libraries
 
-Confirme que os programas principais estão disponíveis:
-
-```sh
-cc --version
-make --version
-git --version
-```
-
-Depois, clone a MiniLibX Linux dentro da raiz do projeto:
+On Debian or Ubuntu, install the dependencies with:
 
 ```sh
-git clone --depth 1 https://github.com/42Paris/minilibx-linux.git mlx_linux
-```
-(a biblioteca que a propria 42 fornece para desenvolvermos o projeto)
-
-O diretório `mlx_linux/` precisa ficar na raiz do projeto e conter o arquivo
-`mlx_linux/mlx.h`.
-
-Confira a instalação da MiniLibX:
-
-```sh
-test -f mlx_linux/mlx.h && echo "MiniLibX pronta"
+sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev
 ```
 
-Se uma pasta incompleta chamada `mlx_linux` já existir, remova-a antes de repetir o clone:
+Ensure that the MiniLibX sources are available in `minilibx-linux/` before compiling.
 
-```sh
-rm -rf ./mlx_linux
-git clone --depth 1 https://github.com/42Paris/minilibx-linux.git mlx_linux
-```
+### Compilation
 
-Não execute `make` antes de confirmar que `mlx_linux/mlx.h` existe.
-
-### Compilação e execução no Linux
-
-Após instalar as dependências e confirmar o arquivo `mlx_linux/mlx.h`, execute na raiz do projeto:
+From the root of the repository:
 
 ```sh
 make
-./cub3D maps/test.cub
 ```
 
-Se `make` informar que `mlx_linux/mlx.h` não existe, a MiniLibX não foi instalada corretamente ou o comando está sendo executado fora da raiz do projeto.
+The Makefile builds the `cub3D` executable and compiles MiniLibX when its static library is missing.
 
-A execução requer uma sessão gráfica X11.
+| Command | Description |
+| --- | --- |
+| `make` | Build the project |
+| `make clean` | Remove object files and clean MiniLibX |
+| `make fclean` | Clean build files and remove the executable |
+| `make re` | Rebuild the project |
 
-Use W e S para avançar e recuar, A e D para se deslocar lateralmente e as setas esquerda e direita para girar. Esc ou o botão de fechar encerra o programa.
+### Execution
 
-O arquivo `.cub` define as texturas XPM das quatro faces com `NO`, `SO`, `WE` e `EA`, e as cores RGB do chão e do teto com `F` e `C`. Os caminhos relativos das texturas partem do diretório de execução. O mapa vem por último, fechado por paredes `1`, com espaços transitáveis `0` e exatamente um ponto de partida `N`, `S`, `E` ou `W`.
+```sh
+./cub3D maps/example.cub
+```
 
-## Divisão do projeto
+Replace `maps/example.cub` with the path to a valid scene file.
 
-| Frente | Pasta | Responsabilidade |
-| --- | --- | --- |
-| Cena e validação | `src/scene/` | Ler o `.cub`, validar as diretivas e o mapa, definir a posição e a orientação iniciais e liberar os dados da cena. |
-| Motor e interação | `src/engine/` | Controlar o jogador, renderizar paredes e texturas e gerenciar a janela. O código fica em `controls/`, `render/` e `platform/`, respectivamente. |
+### Controls
 
-Cada pessoa pode assumir uma frente. O ponto de integração em `src/main.c` chama `parse_cub` para preencher o estado compartilhado definido em `includes/cub3d.h` e inicia o motor com a cena validada. A cena lê os caminhos das texturas, e o motor carrega os XPMs na MiniLibX.
+| Key | Action |
+| --- | --- |
+| W | Move forward |
+| S | Move backward |
+| A | Move left |
+| D | Move right |
+| Left arrow | Rotate left |
+| Right arrow | Rotate right |
+| ESC | Exit the program |
+| Window close button | Exit the program |
 
-## Recursos
+### Scene format
 
-- Lode Vandevenne, *Raycasting Tutorial*.
-- John Amanatides e Andrew Woo, *A Fast Voxel Traversal Algorithm for Ray Tracing*.
-- Manuais da MiniLibX em `mlx_linux/man/` e `mlx_mac/man/`.
-- O Codex foi usado para completar a leitura e validação de cenas, integrar o mapa e as cores ao raycaster, revisar os controles e a liberação de recursos, ajustar o Makefile e verificar a compilação e o comportamento do programa.
+The program accepts a `.cub` file containing four directional wall textures, floor and ceiling colors, and a map.
+
+```text
+NO textures/north.xpm
+SO textures/south.xpm
+WE textures/west.xpm
+EA textures/east.xpm
+
+F 64,64,64
+C 135,206,235
+
+11111111
+10000001
+10000001
+100N0001
+10000001
+11111111
+```
+
+| Identifier | Description |
+| --- | --- |
+| `NO` | North-facing wall texture |
+| `SO` | South-facing wall texture |
+| `WE` | West-facing wall texture |
+| `EA` | East-facing wall texture |
+| `F` | Floor RGB color |
+| `C` | Ceiling RGB color |
+| `0` | Empty map cell |
+| `1` | Wall |
+| `N`, `S`, `E`, `W` | Player starting position and orientation |
+
+RGB components must be between 0 and 255. The map must be enclosed by walls and appear last in the scene file. Spaces are significant in the map and must be preserved. Invalid scene configurations must produce `Error` followed by an explicit error message.
+
+### Rendering pipeline
+
+1. Parse and validate the scene configuration.
+2. Initialize the player and graphics resources.
+3. Cast one ray for each screen column.
+4. Traverse the map using DDA until a wall is reached.
+5. Calculate the perpendicular wall distance and projected column height.
+6. Select the directional texture and calculate texture coordinates.
+7. Draw the floor, ceiling and textured wall columns into the image buffer.
+8. Display the frame and process player input.
+
+## Resources
+
+- 42 cub3D subject, version 12.0 — project requirements and scene format (official subject available through the 42 intranet).
+- [Lode's Computer Graphics Tutorial — Raycasting](https://lodev.org/cgtutor/raycasting.html) — raycasting, DDA and wall projection.
+- [MiniLibX for Linux](https://github.com/42Paris/minilibx-linux) — graphics library source code.
+- [MiniLibX documentation](https://harm-smits.github.io/42docs/libs/minilibx) — images, windows and events.
+
+### Use of AI
+
+ChatGPT was used as a learning and development aid for understanding raycasting, the DDA algorithm, wall projection, texture coordinates and texture orientation. It also assisted with Makefile troubleshooting, cross-platform MiniLibX questions, sample scene files, invalid-map test cases and drafting this README.
+
+AI-generated explanations and suggestions should be reviewed and tested by the project authors, who are responsible for understanding and defending the implementation.
