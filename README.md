@@ -1,4 +1,4 @@
-_*Este projeto foi criado como parte do currículo da 42 por bcosta-b, osousa-d.*_
+_*This project was created as part of the 42 curriculum by bcosta-b and osousa-d.*_
 
 # cub3D
 
@@ -27,15 +27,20 @@ The engine generates a first-person perspective from a two-dimensional map using
 - Linux with an X11 graphical environment
 - C compiler and GNU Make
 - MiniLibX for Linux
-- X11, Xext and zlib development libraries
+- X11, Xext, zlib and libbsd development libraries
 
 On Debian or Ubuntu, install the dependencies with:
 
 ```sh
-sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev
+sudo apt update
+sudo apt install build-essential libx11-dev libxext-dev zlib1g-dev libbsd-dev
 ```
 
-Ensure that the MiniLibX sources are available in `minilibx-linux/` before compiling.
+Install or obtain [MiniLibX for Linux](https://github.com/42Paris/minilibx-linux)
+in the repository root, in a directory named `minilibx-linux/`. It must contain
+`mlx.h` and the library's Makefile. The project Makefile does not download
+MiniLibX; it runs `make -C minilibx-linux` to build the library before linking
+the executable.
 
 ### Compilation
 
@@ -108,7 +113,9 @@ C 135,206,235
 | `1` | Wall |
 | `N`, `S`, `E`, `W` | Player starting position and orientation |
 
-RGB components must be between 0 and 255. The map must be enclosed by walls and appear last in the scene file. Spaces are significant in the map and must be preserved. Invalid scene configurations must produce `Error` followed by an explicit error message.
+RGB components must be between 0 and 255. The map must be enclosed by walls and appear last in the scene file. Spaces are significant in the map and must be preserved. Texture paths are relative to the directory from which the program is run. Invalid scene configurations must produce `Error` followed by an explicit error message.
+
+The wall colors come from the XPM images, not from RGB values in the `.cub` file. In the textures provided in `textures/`, `NO` uses `north.xpm` (reddish tones), `SO` uses `south.xpm` (blue tones), `WE` uses `west.xpm` (green tones), and `EA` uses `east.xpm` (brown tones). Change the corresponding XPM image or texture path to change a wall face's appearance.
 
 ### Rendering pipeline
 
