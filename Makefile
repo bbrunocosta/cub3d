@@ -4,8 +4,6 @@ CFLAGS = -Wall -Wextra -Werror
 
 MLX_DIR = minilibx-linux
 MLX_LIB = $(MLX_DIR)/libmlx.a
-MLX_SRC = $(wildcard $(MLX_DIR)/*.c)
-MLX_SRC += $(MLX_DIR)/Makefile.mk $(MLX_DIR)/configure
 
 CPPFLAGS = -Iincludes -I$(MLX_DIR)
 LDLIBS = -lXext -lX11 -lm -lz
@@ -28,14 +26,15 @@ all: $(NAME)
 $(NAME): $(OBJS) $(MLX_LIB)
 	$(CC) $(CFLAGS) $(OBJS) $(MLX_LIB) $(LDLIBS) -o $@
 
-$(MLX_LIB): $(MLX_SRC) $(MLX_DIR)/Makefile $(MLX_DIR)/mlx.h
+$(MLX_LIB):
 	$(MAKE) -C $(MLX_DIR)
 
-$(OBJS): includes/cub3d.h $(MLX_DIR)/mlx.h
+%.o: %.c includes/cub3d.h $(MLX_DIR)/mlx.h
+	$(CC) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
-	@if [ -f $(MLX_DIR)/Makefile.gen ]; then \
+	@if [ -f $(MLX_DIR)/makefile.gen ]; then \
 		$(MAKE) -C $(MLX_DIR) clean; \
 	fi
 
