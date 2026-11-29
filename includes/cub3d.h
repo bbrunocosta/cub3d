@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bcosta-b <bcosta-b@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: osousa-d <osousa-d@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 09:44:43 by bcosta-b          #+#    #+#             */
-/*   Updated: 2026/11/25 09:44:43 by bcosta-b         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:31:35 by osousa-d         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,6 @@
 #  define KEY_S 115
 #  define KEY_D 100
 #  define KEY_W 119
-# else
-#  define KEY_ESC 53
-#  define KEY_LEFT 123
-#  define KEY_RIGHT 124
-#  define KEY_A 0
-#  define KEY_S 1
-#  define KEY_D 2
-#  define KEY_W 13
 # endif
 # define MOVE_SPEED	0.10
 # define ROT_SPEED	0.10
